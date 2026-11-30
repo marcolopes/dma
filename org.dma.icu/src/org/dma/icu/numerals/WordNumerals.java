@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright 2008-2022 Marco Lopes (marcolopespt@gmail.com)
+ * Copyright 2008-2026 Marco Lopes (marcolopespt@gmail.com)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -52,7 +52,7 @@ public class WordNumerals implements IWordNumerals {
 	@Override
 	public String toString(BigDecimal value) {
 
-		BigDecimal scaled=value.abs().setScale(scale, RoundingMode.HALF_EVEN);
+		BigDecimal scaled=value.abs().setScale(scale, RoundingMode.HALF_UP);
 		BigInteger integer=scaled.abs().toBigInteger();
 		BigInteger decimal=(scaled.subtract(new BigDecimal(integer))).multiply(new BigDecimal(100)).toBigInteger();
 
@@ -61,57 +61,56 @@ public class WordNumerals implements IWordNumerals {
 		StringBuilder sb=new StringBuilder();
 		if (integer.signum()>0) sb.append(format(integer, unit.main));
 		if (decimal.signum()>0){
-			if (sb.length()>0) sb.append(" ");
+			if (sb.length()>0) sb.append(' ');
 			sb.append(format(decimal, unit.fractional));
 		}return capitalize(sb.toString());
 
 	}
 
 
-	/** Test Case */
 	public static void main(String[] args) {
-
-		//teste de "overflow"
-		BigDecimal overflow=new BigDecimal("123456789000000000000000000000000000");
-		System.out.println("=== OVERFLOW ===");
-		System.out.println(overflow);
-		System.out.println(new PTWordNumerals(0).toString(overflow));
 
 		WordNumerals numerals=new PTWordNumerals(2);
 
-		//teste de intervalos
+		//OVERFLOW
+		System.out.println("=== OVERFLOW ===");
+		for(BigDecimal value: new BigDecimal[]{
+			new BigDecimal("999999999999999999.99"),
+			new BigDecimal("1000000000000000000")}){
+			System.out.println(String.format("%-14s", value.toPlainString())+": "+numerals.toString(value));
+		}
+
+		//INTERVAL
 		int index=0;
 		for(double[] interval: new double[][]{
-			{.0,.09,.01},
-			{.90,.99,.01},
-			{1,1.99,.01},
-			{2,2.99,.1},
-			{3,200,1},
-			{999,1001,1},
-			{1229,1231,1},
-			{1999,2001,1},
-			{9999,10001,1},
-			{101099,101101,1},
-			{123449,123451,1},
-			{999999,1000001,1},
-			{10010099,10010101,1},
-			{12345669,12345671,1},
-			{999999999,1000000001,1},
-			{1000567099,1000567101,1},
-			{1000010000,1000010002,1},
-			{1001000000,1001000002,1},
-			{1010010000,1010010002,1},
-			{1234567889,1234567891,1}}){
+			{0.0, 0.09, 0.01},
+			{0.90, 0.99, 0.01},
+			{1, 1.99, 0.01},
+			{2, 2.99, 0.1},
+			{3, 200, 1},
+			{999, 1_001, 1},
+			{1_229, 1_231, 1},
+			{1_999, 2_001, 1},
+			{9_999, 10_001, 1},
+			{101_099, 101_101, 1},
+			{123_449, 123_451, 1},
+			{999_999, 1_000_001, 1},
+			{10_010_099, 10_010_101, 1},
+			{12_345_669, 12_345_671, 1},
+			{999_999_999, 1_000_000_001, 1},
+			{1_000_567_099, 1_000_567_101, 1},
+			{1_000_010_000, 1_000_010_002, 1},
+			{1_001_000_000, 1_001_000_002, 1},
+			{1_010_010_000, 1_010_010_002, 1},
+			{1_234_567_889, 1_234_567_891, 1}}){
 			System.out.println();
-			System.out.println("=== INTERVALO #"+(index++)+" ===");
-			for(BigDecimal value=BigDecimal.valueOf(interval[0]); value.doubleValue()<=interval[1];
-					value=value.add(BigDecimal.valueOf(interval[2]))){
-				System.out.println(String.format("%-14s",
-						value.toPlainString())+": "+numerals.toString(value));
+			System.out.println("=== INTERVAL #"+(index++)+" ===");
+			for(BigDecimal value=BigDecimal.valueOf(interval[0]); value.doubleValue()<=interval[1]; value=value.add(BigDecimal.valueOf(interval[2]))){
+				System.out.println(String.format("%-14s", value.toPlainString())+": "+numerals.toString(value));
 			}
 		}
 
-		//teste "Nova Gramatica do Portugues Contemporaneo"
+		//GRAMMAR
 		System.out.println();
 		System.out.println("=== Nova Gramatica do Portugues Contemporaneo ===");
 		for(BigDecimal value: new BigDecimal[]{
@@ -120,8 +119,7 @@ public class WordNumerals implements IWordNumerals {
 			new BigDecimal("1200"),
 			new BigDecimal("293572"),
 			new BigDecimal("332415741211")}){
-			System.out.println(String.format("%-14s",
-					value.toPlainString())+": "+numerals.toString(value));
+			System.out.println(String.format("%-14s", value.toPlainString())+": "+numerals.toString(value));
 		}
 
 	}
