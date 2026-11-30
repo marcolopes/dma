@@ -19,12 +19,12 @@
 package org.dma.services.broker.test;
 
 import org.dma.java.security.JKSCertificate;
-import org.dma.java.security.JKSCertificate.KEYSTORE_TYPE;
+import org.dma.java.security.JKSCertificate.KEYSTORE_TYPES;
 
 public class Certificates {
 
 	/** Saphety Doc Certificate */
-	public static final JKSCertificate SaphetyDoc = new JKSCertificate(KEYSTORE_TYPE.JKS, "certificates/saphetydoc.jks", "123456");
+	public static final JKSCertificate SaphetyDoc = new JKSCertificate(KEYSTORE_TYPES.JKS, "certificates/saphetydoc.jks", "123456");
 
 
 }
