@@ -49,12 +49,12 @@ import org.dma.java.time.DatePeriod;
  */
 public class IfThenPayService {
 
-	private static Collection<IfThenPayServiceResponseType> get(ArrayOfIfmb array) throws Exception {
+	private static Collection<IfThenPayServiceResponseType> get(ArrayOfIfmb response) throws Exception {
 		Collection<IfThenPayServiceResponseType> col=new ArrayList();
-		for(Ifmb element: array.getIfmb()){
-			IfThenPayServiceResponseType response=new IfThenPayServiceResponseType(element);
-			if (response.codigoErro!=0) throw new Exception(response.mensagemErro);
-			col.add(response);
+		for(Ifmb element: response.getIfmb()){
+			IfThenPayServiceResponseType wrapper=new IfThenPayServiceResponseType(element);
+			if (wrapper.codigoErro!=0) throw new Exception(wrapper.mensagemErro);
+			col.add(wrapper);
 		}return col;
 	}
 
