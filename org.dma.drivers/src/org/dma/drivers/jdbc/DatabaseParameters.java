@@ -56,8 +56,7 @@ public class DatabaseParameters extends EnumMap<POOLMANAGERS, IDatabaseManager> 
 		private static CountersMap instance;
 
 		public static synchronized CountersMap getInstance() {
-			if (instance==null) instance=new CountersMap();
-			return instance;
+			return instance==null ? instance=new CountersMap() : instance;
 		}
 
 		public synchronized Counters getCounters(String key) {

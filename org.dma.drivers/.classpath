@@ -15,7 +15,7 @@
 	<classpathentry exported="true" kind="lib" path="libraries/pool/c3p0/mchange-commons-java-0.3.2.jar" sourcepath="libraries/pool/c3p0/mchange-commons-java-0.3.2-sources.jar"/>
 	<classpathentry exported="true" kind="lib" path="libraries/pool/dbcp/commons-dbcp-1.4.jar" sourcepath="libraries/pool/dbcp/commons-dbcp-1.4-sources.jar"/>
 	<classpathentry exported="true" kind="lib" path="libraries/pool/dbcp/commons-logging-1.2.jar"/>
-	<classpathentry exported="true" kind="lib" path="libraries/pool/dbcp/commons-pool-1.6.jar"/>
+	<classpathentry exported="true" kind="lib" path="libraries/pool/dbcp/commons-pool-1.6.jar" sourcepath="libraries/pool/dbcp/commons-pool-1.6-sources.jar"/>
 	<classpathentry exported="true" kind="lib" path="libraries/pool/hikari/HikariCP-java7-2.4.13.jar" sourcepath="libraries/pool/hikari/HikariCP-java7-2.4.13-sources.jar"/>
 	<classpathentry kind="output" path="bin"/>
 </classpath>
