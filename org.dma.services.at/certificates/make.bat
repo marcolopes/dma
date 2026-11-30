@@ -39,7 +39,7 @@ keytool -importcert -noprompt -alias "sapubkey" -file ChaveCifraPublicaAT2027.ce
 
 echo IMPORTA A TRUST STORE (formato:JKS, alias:portaldasfinancas)
 del %OUTPUT_FOLDER%\TrustStoreAT.jks
-keytool -importcert -noprompt -alias "portaldasfinancas" -file portaldasfinancas.gov.pt.pem -keystore %OUTPUT_FOLDER%\TrustStoreAT.jks -storepass 123456
+keytool -importcert -noprompt -alias "portaldasfinancas" -file star.portaldasfinancas.gov.pt_2027.pem -keystore %OUTPUT_FOLDER%\TrustStoreAT.jks -storepass 123456
 
 echo CONVERTE O CERTIFICADO DE TESTES (compatibilidade com JAVA 7)
 del %OUTPUT_FOLDER%\TesteWebservices.pfx

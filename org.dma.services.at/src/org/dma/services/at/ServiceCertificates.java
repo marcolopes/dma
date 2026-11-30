@@ -30,11 +30,10 @@ public class ServiceCertificates {
 	private static ServiceCertificates instance;
 
 	public static synchronized ServiceCertificates getInstance() {
-		if (instance==null) instance=new ServiceCertificates(
+		return instance==null ? instance=new ServiceCertificates(
 				Certificates.ChavePublicaAT,
 				Certificates.TesteWebservices,
-				Debug.STATUS ? Certificates.TrustStoreAT : null);
-		return instance;
+				Debug.STATUS ? Certificates.TrustStoreAT : null) : instance;
 	}
 
 	/** Scheme Administrator certificate */

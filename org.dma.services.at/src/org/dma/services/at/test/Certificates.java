@@ -19,22 +19,22 @@
 package org.dma.services.at.test;
 
 import org.dma.java.security.JKSCertificate;
-import org.dma.java.security.JKSCertificate.KEYSTORE_TYPE;
+import org.dma.java.security.JKSCertificate.KEYSTORE_TYPES;
 
 public class Certificates {
 
 	@Deprecated
-	JKSCertificate saPubKey = new JKSCertificate(KEYSTORE_TYPE.JKS, "certificates/saPubKey.jks", "saKeyPubPass", "sapubkey.prod");
+	JKSCertificate saPubKey = new JKSCertificate(KEYSTORE_TYPES.JKS, "certificates/saPubKey.jks", "saKeyPubPass", "sapubkey.prod");
 
 	@Deprecated
 	/** Trusted Store Certificate */
-	public static final JKSCertificate TrustStoreAT = new JKSCertificate(KEYSTORE_TYPE.JKS, "certificates/output/TrustStoreAT.jks", "123456", "portaldasfinancas");
+	public static final JKSCertificate TrustStoreAT = new JKSCertificate(KEYSTORE_TYPES.JKS, "certificates/output/TrustStoreAT.jks", "123456", "portaldasfinancas");
 
 	/** Tax Authority Public KEY */
-	public static final JKSCertificate ChavePublicaAT = new JKSCertificate(KEYSTORE_TYPE.JKS, "certificates/output/ChavePublicaAT.jks", "123456", "sapubkey");
+	public static final JKSCertificate ChavePublicaAT = new JKSCertificate(KEYSTORE_TYPES.JKS, "certificates/output/ChavePublicaAT.jks", "123456", "sapubkey");
 
 	/** Webservices TEST Certificate */
-	public static final JKSCertificate TesteWebservices = new JKSCertificate(KEYSTORE_TYPE.PKCS12, "certificates/output/TesteWebservices.pfx", "TESTEwebservice");
+	public static final JKSCertificate TesteWebservices = new JKSCertificate(KEYSTORE_TYPES.PKCS12, "certificates/output/TesteWebservices.pfx", "TESTEwebservice");
 
 
 }
