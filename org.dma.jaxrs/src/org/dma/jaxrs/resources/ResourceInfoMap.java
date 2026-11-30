@@ -15,6 +15,7 @@
  *
  * Contributors
  * Marco Lopes (marcolopespt@gmail.com)
+ * ChatGPT — Analysis and debugging
  *******************************************************************************/
 package org.dma.jaxrs.resources;
 
@@ -65,6 +66,9 @@ public class ResourceInfoMap extends TreeMap<String, Collection<ResourceInfo>> {
 		process(resource, exclude);
 	}
 
+	/*
+	 * Recursively processes child resources and sub-resource locators
+	 */
 	private void process(Resource resource, Class<? extends Annotation>...exclude) {
 		if (resource!=null){
 			for(Resource childResource: resource.getChildResources()){
@@ -72,14 +76,29 @@ public class ResourceInfoMap extends TreeMap<String, Collection<ResourceInfo>> {
 			}//List of resource methods and resource locator
 			for(ResourceMethod method: getAllMethods(resource, exclude)){
 				if (method.getType().equals(ResourceMethod.JaxrsType.SUB_RESOURCE_LOCATOR)){
+					//Resolve the resource class returned by the locator
 					process(Resource.from(resource.getResourceLocator().getInvocable().getDefinitionMethod().getReturnType()), exclude);
-				}else if (!resource.getPath().equals(info.resourcePath)){
+				}else if (!resource.getPath().equals(info.resourcePath) || isHandlerMethod(resource, method)){
 					put(new ResourceInfo(resource.getPath(), method));
 				}
 			}
 		}
 	}
 
+	/*
+	 * Checks whether the method is handled by the resource class,
+	 * excluding inherited methods from the root resource
+	 */
+	private boolean isHandlerMethod(Resource resource, ResourceMethod method) {
+		Method handlingMethod=method.getInvocable().getHandlingMethod();
+		if (handlingMethod!=null) for(Class<?> klass: resource.getHandlerClasses()){
+			if (handlingMethod.getDeclaringClass().equals(klass)) return true;
+		}return false;
+	}
+
+	/*
+	 * Collects resource methods, excluding those with the specified annotations
+	 */
 	private Collection<ResourceMethod> getAllMethods(Resource resource, Class<? extends Annotation>...exclude) {
 		Collection<ResourceMethod> methods=new ArrayList();
 		for(ResourceMethod method: resource.getAllMethods()){
@@ -87,6 +106,9 @@ public class ResourceInfoMap extends TreeMap<String, Collection<ResourceInfo>> {
 		}return methods;
 	}
 
+	/*
+	 * Checks both the definition and effective handling methods for annotations
+	 */
 	private boolean hasAnnotation(ResourceMethod method, Class<? extends Annotation>...annotations) {
 		Method definitionMethod=method.getInvocable().getDefinitionMethod();
 		Method handlingMethod=method.getInvocable().getHandlingMethod();
@@ -95,6 +117,9 @@ public class ResourceInfoMap extends TreeMap<String, Collection<ResourceInfo>> {
 				hasAnnotation(handlingMethod, annotations));
 	}
 
+	/*
+	 * Checks whether the method has any of the specified annotations
+	 */
 	private boolean hasAnnotation(Method method, Class<? extends Annotation>...annotations) {
 		for(Annotation annotation: method.getAnnotations()){
 			for(Class<? extends Annotation> annotationClass: annotations){

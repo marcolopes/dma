@@ -23,6 +23,7 @@ import javax.ws.rs.core.Response;
 
 public interface IResponse {
 
+	/** @see ResponseBuilder#build() */
 	public Response build();
 
 }

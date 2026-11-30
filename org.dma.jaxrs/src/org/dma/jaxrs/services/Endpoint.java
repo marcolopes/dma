@@ -62,6 +62,7 @@ public class Endpoint extends org.dma.jaxrs.responses.Response {
 
 	public abstract class EndpointRunnable implements Runnable {
 
+		/** @see IResponse#build() */
 		public abstract IResponse process();
 
 		private final AsyncResponse ar;
@@ -76,6 +77,7 @@ public class Endpoint extends org.dma.jaxrs.responses.Response {
 			return ar.resume(response);
 		}
 
+		/** @see EndpointRunnable#process() */
 		@Override
 		public void run() {
 			try{resume(process().build());

@@ -15,6 +15,7 @@
  *
  * Contributors
  * Marco Lopes (marcolopespt@gmail.com)
+ * ChatGPT — Analysis and debugging
  *******************************************************************************/
 package org.dma.jaxrs.resources;
 
@@ -33,13 +34,20 @@ public class QueryParamList extends ArrayList<Parameter> {
 
 	private static final long serialVersionUID = 1L;
 
+	/**
+	 * Collects entity body and query parameters from a resource method
+	 */
 	public QueryParamList(ResourceMethod method) {
 		for(Parameter parameter: method.getInvocable().getParameters()){
-			if (parameter.getSourceAnnotation()!=null &&
-				parameter.getSourceAnnotation().annotationType()==QueryParam.class) add(parameter);
+			if (parameter.getSource()==Parameter.Source.ENTITY ||
+				(parameter.getSourceAnnotation()!=null &&
+				parameter.getSourceAnnotation().annotationType()==QueryParam.class)) add(parameter);
 		}
 	}
 
+	/**
+	 * Collects query parameters declared on resource constructors
+	 */
 	public QueryParamList(Resource resource) {
 		for(Class<?> klass: resource.getHandlerClasses()){
 			for(Constructor<?> constructor: klass.getDeclaredConstructors()){
@@ -55,7 +63,10 @@ public class QueryParamList extends ArrayList<Parameter> {
 	public String toString() {
 		StringList list=new StringList();
 		for(Parameter parameter: this){
-			list.append(parameter.getSourceName()+"="+parameter.getRawType().getSimpleName());
+			list.append(new StringBuilder().
+					append(parameter.getSource()==Parameter.Source.ENTITY ? "body" : parameter.getSourceName()).
+					append("=").
+					append(parameter.getRawType().getSimpleName()).toString());
 		}return list.concat("&");
 	}
 

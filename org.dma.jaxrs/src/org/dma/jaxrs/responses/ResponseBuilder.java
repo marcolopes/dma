@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright 2008-2024 Marco Lopes (marcolopespt@gmail.com)
+ * Copyright 2008-2026 Marco Lopes (marcolopespt@gmail.com)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -53,7 +53,7 @@ public class ResponseBuilder<T> extends HashMap<String, Object> implements IResp
 		this.status=Status.fromStatusCode(response.getStatus());
 		this.entity=(T)response.getEntity();
 		for(String header : response.getHeaders().keySet()){
-			setHeader(header, response.getHeaders().get(header));
+			putHeader(header, response.getHeaders().get(header));
 		}
 	}
 
@@ -69,14 +69,14 @@ public class ResponseBuilder<T> extends HashMap<String, Object> implements IResp
 	}
 
 	public ResponseBuilder<T> text(Charset charset) {
-		return setHeader("Content-Type", "text/html; charset="+charset.name());
+		return putHeader("Content-Type", "text/html; charset="+charset.name());
 	}
 
 	public ResponseBuilder<T> attachment(File file) {
-		return setHeader("Content-Disposition", "attachment; filename="+StringUtils.quote(file.getName()));
+		return putHeader("Content-Disposition", "attachment; filename="+StringUtils.quote(file.getName()));
 	}
 
-	public ResponseBuilder<T> setHeader(String header, Object value) {
+	public ResponseBuilder<T> putHeader(String header, Object value) {
 		put(header, value);
 		return this;
 	}

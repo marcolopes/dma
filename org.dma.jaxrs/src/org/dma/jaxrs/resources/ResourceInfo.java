@@ -30,12 +30,14 @@ public class ResourceInfo extends QueryParamList {
 	public final String resourcePath;
 	public final String httpMethod;
 
+	/** @see QueryParamList#QueryParamList(ResourceMethod) */
 	public ResourceInfo(String resourcePath, ResourceMethod method) {
 		super(method);
 		this.resourcePath=resourcePath;
 		this.httpMethod=method.getHttpMethod();
 	}
 
+	/** @see QueryParamList#QueryParamList(Resource) */
 	public ResourceInfo(Resource resource) {
 		super(resource);
 		this.resourcePath=resource.getPath();
