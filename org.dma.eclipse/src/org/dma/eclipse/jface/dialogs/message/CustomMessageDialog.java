@@ -39,7 +39,6 @@ import org.eclipse.swt.widgets.Text;
 
 public class CustomMessageDialog extends MessageDialog {
 
-	@SuppressWarnings("hiding")
 	public enum DIALOG_BUTTONS {
 
 		OK, CANCEL, YES, NO;
@@ -62,7 +61,6 @@ public class CustomMessageDialog extends MessageDialog {
 
 	}
 
-	@SuppressWarnings("hiding")
 	public enum DIALOG_TYPES {
 
 		ERROR ("Error", DIALOG_BUTTONS.OK),

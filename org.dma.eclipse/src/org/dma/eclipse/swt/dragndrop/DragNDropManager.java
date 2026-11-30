@@ -40,7 +40,7 @@ public class DragNDropManager {
 		DragSource source = new DragSource(sourceControl, DND.DROP_MOVE | DND.DROP_COPY);
 
 		// Provide data in Text format
-		Transfer[] types = new Transfer[] {TextTransfer.getInstance(), FileTransfer.getInstance()};
+		Transfer[] types = new Transfer[]{TextTransfer.getInstance(), FileTransfer.getInstance()};
 		source.setTransfer(types);
 		source.setData(sourceControl);
 
@@ -53,7 +53,7 @@ public class DragNDropManager {
 
 		DropTarget target = new DropTarget(targetControl, DND.DROP_MOVE | DND.DROP_COPY);
 
-		Transfer[] types = new Transfer[] {TextTransfer.getInstance(), FileTransfer.getInstance()};
+		Transfer[] types = new Transfer[]{TextTransfer.getInstance(), FileTransfer.getInstance()};
 		target.setTransfer(types);
 		target.setData(targetControl);
 

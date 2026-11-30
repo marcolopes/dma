@@ -176,13 +176,13 @@ public abstract class TableValidator<T> implements IValidator {
 	@Override
 	public String getErrorMessage() {
 
-		StringBuilder result=new StringBuilder();
+		StringBuilder sb=new StringBuilder();
 		for(ColumnBinding binding: validatorMap.values()){
 			if (binding.hasError()){
-				if (result.length()>0) result.append("; ");
-				result.append(binding.getErrorMessage());
+				if (sb.length()>0) sb.append("; ");
+				sb.append(binding.getErrorMessage());
 			}
-		}return result.toString();
+		}return sb.toString();
 
 	}
 

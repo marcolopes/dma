@@ -113,13 +113,13 @@ public abstract class ValidationManager implements IValidationManager {
 	@Override
 	public String getErrorMessage() {
 
-		StringBuilder result=new StringBuilder();
+		StringBuilder sb=new StringBuilder();
 		for(IValidator validator: validatorMap.values()){
 			if (validator.hasError()){
-				if (result.length()>0) result.append("; ");
-				result.append(validator.getErrorMessage());
+				if (sb.length()>0) sb.append("; ");
+				sb.append(validator.getErrorMessage());
 			}
-		}return result.toString();
+		}return sb.toString();
 
 	}
 

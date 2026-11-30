@@ -20,7 +20,7 @@ package org.dma.eclipse.core;
 
 import java.util.EnumMap;
 
-import org.dma.eclipse.core.DebugLogger.SEVERITY;
+import org.dma.eclipse.core.DebugLogger.SEVERITY_STATUS;
 import org.dma.java.util.MessageLine;
 import org.dma.java.util.MessageList;
 
@@ -29,11 +29,11 @@ import org.eclipse.core.runtime.IStatus;
 import org.eclipse.core.runtime.Plugin;
 import org.eclipse.core.runtime.Status;
 
-public class DebugLogger extends EnumMap<SEVERITY, Integer> {
+public class DebugLogger extends EnumMap<SEVERITY_STATUS, Integer> {
 
 	private static final long serialVersionUID = 1L;
 
-	public enum SEVERITY {
+	public enum SEVERITY_STATUS {
 
 		OK (IStatus.OK),
 		INFO (IStatus.INFO),
@@ -43,7 +43,7 @@ public class DebugLogger extends EnumMap<SEVERITY, Integer> {
 
 		public final int type;
 
-		private SEVERITY(int type) {
+		private SEVERITY_STATUS(int type) {
 			this.type=type;
 		}
 
@@ -51,7 +51,7 @@ public class DebugLogger extends EnumMap<SEVERITY, Integer> {
 
 	public void report() {
 		MessageList list=new MessageList();
-		for(SEVERITY key: keySet()) list.add(new MessageLine("Type").append(key).equal(get(key)));
+		for(SEVERITY_STATUS key: keySet()) list.add(new MessageLine("Type").append(key).equal(get(key)));
 		if (!list.isEmpty()){
 			list.add(0, new MessageLine(size()).append("Exception(s) BY SEVERITY"));
 			System.out.println(list.toString());
@@ -61,33 +61,33 @@ public class DebugLogger extends EnumMap<SEVERITY, Integer> {
 	private final Plugin plugin;
 
 	public DebugLogger(Plugin plugin) {
-		super(SEVERITY.class);
+		super(SEVERITY_STATUS.class);
 		this.plugin=plugin;
 	}
 
 
 	@Deprecated
 	private Status log(String message) {
-		return log(SEVERITY.INFO, message, null);
+		return log(SEVERITY_STATUS.INFO, message, null);
 	}
 
 	/** @see DebugLogger#log(SEVERITY, String, Throwable) */
-	public Status log(SEVERITY severity, String message) {
+	public Status log(SEVERITY_STATUS severity, String message) {
 		return log(severity, message, null);
 	}
 
 	/** @see DebugLogger#log(SEVERITY, String, Throwable) */
-	public Status log(SEVERITY severity, Throwable exception) {
+	public Status log(SEVERITY_STATUS severity, Throwable exception) {
 		return log(severity, "", exception);
 	}
 
 	/** @see ILog#log(IStatus status) */
-	public Status log(SEVERITY severity, String message, Throwable exception) {
+	public Status log(SEVERITY_STATUS severity, String message, Throwable exception) {
 		Status status=new Status(severity.type, plugin.getBundle().getSymbolicName(), message, exception);
 		//log the status
 		plugin.getLog().log(status);
 		//add to exceptions
-		if (exception!=null && severity!=SEVERITY.OK){
+		if (exception!=null && severity!=SEVERITY_STATUS.OK){
 			Integer value=get(severity);
 			put(severity, value==null ? 1 : value+1);
 		}return status;
