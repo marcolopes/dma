@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright 2008-2025 Marco Lopes (marcolopespt@gmail.com)
+ * Copyright 2008-2026 Marco Lopes (marcolopespt@gmail.com)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -308,11 +308,11 @@ public class InvoiceExport implements IXMLExport {
 		 * Name: LineExtensionAmount;
 		 * Id: BT-131;
 		 * Tipo de Dados: A - Amount;
-		 * Formato: Numérico (UnitCode: lista UNECERec20);
-		 * Tamanho: 13 digitos e 3 casas decimais;
+		 * Formato: Numérico;
+		 * Tamanho: 13 digitos e entre 2 e 8 casas decimais,
 		 * Cardinalidade: 1..1;
 		 * Designação: Montante da linha (s/imposto).
-		 *			   O valor deve incluir os respetivos encargos ou descontos aplicados à linha, desprovidos de imposto e outras taxas (que não sejam de IVA).
+					   O valor deve incluir os respetivos encargos ou descontos aplicados à linha, desprovidos de imposto e outras taxas (que não sejam de IVA).
 		 * Regras:
 		 * - o valor pode ser negativo.
 		 * - o montante é um numérico (13,8), respeitando o seguinte formato (regex): /^(-?\d{1,13}\.\d{2,8})$/
