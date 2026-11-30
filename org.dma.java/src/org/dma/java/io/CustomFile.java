@@ -234,6 +234,15 @@ public class CustomFile extends File {
 	}
 
 
+	/** @see Path#getRoot() */
+	public String getRoot() {
+		try{return toPath().getRoot().toString();
+		}catch(Exception e){
+			System.err.println(e);
+		}return null;
+	}
+
+
 	/** @see File#getPath() */
 	@Override
 	public String toString() {

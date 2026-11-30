@@ -44,7 +44,7 @@ public class JKSCertificate {
 	/*
 	 * https://docs.oracle.com/javase/7/docs/technotes/guides/security/StandardNames.html#KeyStore
 	 */
-	public enum KEYSTORE_TYPE {
+	public enum KEYSTORE_TYPES {
 		/** The proprietary keystore implementation provided by the SUN provider */
 		JKS,
 		/** The proprietary keystore implementation provided by the SunJCE provider */
@@ -65,7 +65,7 @@ public class JKSCertificate {
 	 * @param password The keystore password (null=no integrity checking)
 	 * @param alias The alias to load (if empty, use first alias found)
 	 */
-	public JKSCertificate(KEYSTORE_TYPE type, String pathname, String password, String...alias) {
+	public JKSCertificate(KEYSTORE_TYPES type, String pathname, String password, String...alias) {
 		this(type, new ByteFile(pathname).readFully(), password, alias);
 	}
 
@@ -75,7 +75,7 @@ public class JKSCertificate {
 	 * @param password The keystore password (null=no integrity checking)
 	 * @param alias The alias to load (if empty, use first alias found)
 	 */
-	public JKSCertificate(KEYSTORE_TYPE type, byte[] data, String password, String...alias) {
+	public JKSCertificate(KEYSTORE_TYPES type, byte[] data, String password, String...alias) {
 		this.password=password;
 		try{KeyStore keyStore=KeyStore.getInstance(type.name());
 			keyStore.load(new ByteArrayInputStream(data), password==null ? null : password.toCharArray());

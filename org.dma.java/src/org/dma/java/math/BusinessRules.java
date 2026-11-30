@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright 2008-2024 Marco Lopes (marcolopespt@gmail.com)
+ * Copyright 2008-2026 Marco Lopes (marcolopespt@gmail.com)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -22,20 +22,29 @@ import java.math.BigDecimal;
 import java.math.MathContext;
 import java.math.RoundingMode;
 
+
 public class BusinessRules {
 
 	public static final BigDecimal DECIMAL_100 = BigDecimal.valueOf(100);
+
+
+	private static BigDecimal normalize(BigDecimal value) {
+
+		return value.scale()<0 ? value.setScale(0) : value;
+
+	}
+
 
 	/**
 	 * Proportional value<br>
 	 * Rule of three: a -> b; c -> x<br>
 	 * Formula: b * c / a<br>
-	 * Example: 100 -> 25, 200 -> x = 50
+	 * Example: 100 -> 25, 200 -> 50
 	 */
 	public static BigDecimal proportionalValue(BigDecimal a, BigDecimal b, BigDecimal c) {
 
 		return a.signum()==0 ? BigDecimal.ZERO :
-			b.multiply(c).divide(a, MathContext.DECIMAL64);
+			normalize(b.multiply(c).divide(a, MathContext.DECIMAL64));
 
 	}
 
@@ -47,10 +56,10 @@ public class BusinessRules {
 	 */
 	public static BigDecimal averagePrice(BigDecimal stock, BigDecimal price1, BigDecimal entries, BigDecimal price2) {
 
-		return entries.signum()<=0 ? price1 :
+		return normalize(entries.signum()<=0 ? price1 :
 			stock.signum()<=0 ? price2 :
 				(stock.multiply(price1).add(entries.multiply(price2))).
-				divide(stock.add(entries), MathContext.DECIMAL64);
+				divide(stock.add(entries), MathContext.DECIMAL64));
 
 	}
 
@@ -62,7 +71,7 @@ public class BusinessRules {
 	 */
 	public static BigDecimal salePrice(BigDecimal cost, BigDecimal margin) {
 
-		return cost.divide(BigDecimal.ONE.subtract(margin.divide(DECIMAL_100)), MathContext.DECIMAL64);
+		return normalize(cost.divide(BigDecimal.ONE.subtract(margin.divide(DECIMAL_100)), MathContext.DECIMAL64));
 
 	}
 
@@ -75,7 +84,7 @@ public class BusinessRules {
 	public static BigDecimal markupPercentage(BigDecimal price, BigDecimal cost) {
 
 		return cost.signum()==0 ? BigDecimal.ZERO :
-			(price.subtract(cost)).divide(cost, MathContext.DECIMAL64).multiply(DECIMAL_100);
+			normalize((price.subtract(cost)).divide(cost, MathContext.DECIMAL64).multiply(DECIMAL_100));
 
 	}
 
@@ -87,14 +96,14 @@ public class BusinessRules {
 	 */
 	public static BigDecimal addedPercentages(BigDecimal perc1, BigDecimal perc2) {
 
-		return perc1.add((DECIMAL_100.subtract(perc1)).multiply(perc2.divide(DECIMAL_100)));
+		return normalize(perc1.add((DECIMAL_100.subtract(perc1)).multiply(perc2.divide(DECIMAL_100))));
 
 	}
 
 
 	/**
 	 * Added percentages<br>
-	 * Formula: <br>
+	 * Formula: perc1 + (100 - perc1) * (perc2 / 100) + ...<br>
 	 * Example: 60% + 50% + 40% = 88%
 	 */
 	public static BigDecimal addedPercentages(BigDecimal...perc) {
@@ -108,7 +117,8 @@ public class BusinessRules {
 			total=total.subtract(value);
 		}
 
-		return result;
+		return normalize(result);
+
 	}
 
 
@@ -120,7 +130,7 @@ public class BusinessRules {
 	public static BigDecimal valuePercentage(BigDecimal total, BigDecimal value) {
 
 		return total.signum()==0 ? BigDecimal.ZERO :
-			value.multiply(DECIMAL_100).divide(total, MathContext.DECIMAL64);
+			normalize(value.multiply(DECIMAL_100).divide(total, MathContext.DECIMAL64));
 
 	}
 
@@ -132,20 +142,20 @@ public class BusinessRules {
 	 */
 	public static BigDecimal percentageValue(BigDecimal total, BigDecimal perc) {
 
-		return total.multiply(perc).divide(DECIMAL_100);
+		return normalize(total.multiply(perc).divide(DECIMAL_100));
 
 	}
 
 
 	/**
 	 * Value with included percentage<br>
-	 * Formula: value / (1 + (perc / 100))<br>
-	 * Example: 240, 20% = 200
+	 * Formula: value / (1 - (perc / 100))<br>
+	 * Example: 200, 20% = 250
 	 */
 	public static BigDecimal valueIncluded(BigDecimal value, BigDecimal perc) {
 
 		return perc.compareTo(DECIMAL_100)==0 ? BigDecimal.ZERO :
-			value.divide(BigDecimal.ONE.subtract(perc.divide(DECIMAL_100)), MathContext.DECIMAL64);
+			normalize(value.divide(BigDecimal.ONE.subtract(perc.divide(DECIMAL_100)), MathContext.DECIMAL64));
 
 	}
 
@@ -157,7 +167,7 @@ public class BusinessRules {
 	 */
 	public static BigDecimal valueExcluded(BigDecimal value, BigDecimal perc) {
 
-		return value.divide(BigDecimal.ONE.add(perc.divide(DECIMAL_100)), MathContext.DECIMAL64);
+		return normalize(value.divide(BigDecimal.ONE.add(perc.divide(DECIMAL_100)), MathContext.DECIMAL64));
 
 	}
 
@@ -169,7 +179,7 @@ public class BusinessRules {
 	 */
 	public static BigDecimal valueAdded(BigDecimal value, BigDecimal perc) {
 
-		return value.add(percentageValue(value, perc));
+		return normalize(value.add(percentageValue(value, perc)));
 
 	}
 
@@ -181,25 +191,25 @@ public class BusinessRules {
 	 */
 	public static BigDecimal netValue(BigDecimal value, BigDecimal perc) {
 
-		return value.subtract(percentageValue(value, perc));
+		return normalize(value.subtract(percentageValue(value, perc)));
 
 	}
 
 
 	/**
-	 * Rounds the number to the nearest<br>
+	 * Rounds the number to the nearest multiple<br>
 	 * Numbers can be with or without decimals<br>
 	 */
 	public static BigDecimal round(BigDecimal value, BigDecimal rounding, RoundingMode roundingMode) {
 
-		return rounding.signum()==0 ? value :
-			(value.divide(rounding,0,roundingMode)).multiply(rounding);
+		return rounding.signum()==0 ? normalize(value) :
+			normalize((value.divide(rounding,0,roundingMode)).multiply(rounding));
 
 	}
 
 
 	/**
-	 * Rounds the number to the nearest<br>
+	 * Rounds the number to the nearest multiple<br>
 	 * Numbers can be with or without decimals<br>
 	 * Example: 5, 10 = 10
 	 * <p>
@@ -218,7 +228,7 @@ public class BusinessRules {
 
 
 	/**
-	 * Rounds the number to the nearest<br>
+	 * Rounds the number to the nearest multiple<br>
 	 * Numbers can be with or without decimals<br>
 	 * Example: 5, 10 = 0
 	 * <p>
@@ -237,6 +247,19 @@ public class BusinessRules {
 
 	public static void main(String[] args) {
 
+		System.out.println("JAVA BigDecimal test");
+		BigDecimal value1=new BigDecimal("100.005");
+		BigDecimal value2=new BigDecimal("10.01");
+		System.out.println(value1);
+		System.out.println(value2);
+		System.out.println(value1.setScale(2, RoundingMode.HALF_UP));
+		System.out.println(value1.setScale(2, RoundingMode.HALF_DOWN));
+		System.out.println(value1.divide(value2, 0, RoundingMode.HALF_UP).multiply(value2));
+		System.out.println(value1.divide(value2, 0, RoundingMode.HALF_DOWN).multiply(value2));
+		System.out.println(value1.divide(value2, MathContext.DECIMAL32).multiply(value2));
+		System.out.println(value1.divide(value2, MathContext.DECIMAL64).multiply(value2));
+		System.out.println(value1.divide(value2, MathContext.DECIMAL128).multiply(value2));
+
 		System.out.println("Proportional Value (50): "+proportionalValue(new BigDecimal("100"), new BigDecimal("25"), new BigDecimal("200")));
 		System.out.println("Average Price (15): "+averagePrice(new BigDecimal("100"), new BigDecimal("10"), new BigDecimal("100"), new BigDecimal("20")));
 		System.out.println("Sale Price (250): "+salePrice(new BigDecimal("200"), new BigDecimal("20")));
@@ -252,7 +275,7 @@ public class BusinessRules {
 		System.out.println("round Up (10): "+roundUp(new BigDecimal("5.0"), new BigDecimal("10.0")));
 		System.out.println("round Down (0): "+roundDown(new BigDecimal("5.0"), new BigDecimal("10.0")));
 
-		//DIVISION by ZERO test
+		System.out.println("DIVISION by ZERO test");
 		proportionalValue(BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO);
 		averagePrice(BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO);
 		salePrice(BigDecimal.ZERO, BigDecimal.ZERO);
@@ -267,20 +290,6 @@ public class BusinessRules {
 		netValue(BigDecimal.ZERO, BigDecimal.ZERO);
 		roundUp(BigDecimal.ZERO, BigDecimal.ZERO);
 		roundDown(BigDecimal.ZERO, BigDecimal.ZERO);
-
-		//JAVA BigDecimal test
-		BigDecimal value1=new BigDecimal("100.005");
-		BigDecimal value2=new BigDecimal("10.01");
-		System.out.println(value1);
-		System.out.println(value2);
-		System.out.println(new BigDecimal(100.005));
-		System.out.println(new BigDecimal(10.01));
-		System.out.println(value1.setScale(2, RoundingMode.HALF_UP));
-		System.out.println(value1.setScale(2, RoundingMode.HALF_DOWN));
-		System.out.println(value1.divide(value2, 0, RoundingMode.HALF_UP).multiply(value2));
-		System.out.println(value1.divide(value2, 0, RoundingMode.HALF_DOWN).multiply(value2));
-		System.out.println(value1.divide(value2, MathContext.DECIMAL32).multiply(value2));
-		System.out.println(value1.divide(value2, MathContext.DECIMAL64).multiply(value2));
 
 	}
 

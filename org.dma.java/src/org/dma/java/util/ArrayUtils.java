@@ -31,8 +31,8 @@ public class ArrayUtils {
 
 		String[] result=new String[array.length];
 		int index=0;
-		for(byte b: array){
-			result[index++]=StringUtils.toHex(b);
+		for(byte value: array){
+			result[index++]=StringUtils.toHex(value);
 		}return result;
 
 	}
@@ -40,10 +40,10 @@ public class ArrayUtils {
 
 	public static String toHexString(byte[] array) {
 
-		StringBuilder result=new StringBuilder();
-		for(String s: toHexArray(array)){
-			result.append(s);
-		}return result.toString();
+		StringBuilder sb=new StringBuilder();
+		for(String string: toHexArray(array)){
+			sb.append(string);
+		}return sb.toString();
 
 	}
 
@@ -53,8 +53,8 @@ public class ArrayUtils {
 
 		String[] result=new String[array.length];
 		int index=0;
-		for(char c: array){
-			result[index++]=String.valueOf(c);
+		for(char value: array){
+			result[index++]=String.valueOf(value);
 		}return result;
 
 	}
@@ -124,10 +124,18 @@ public class ArrayUtils {
 	}
 
 
-	/** Returns the larger element, or null if empty */
-	public static String larger(String[] array) {
+	/** Returns the shortest element, or null if empty */
+	public static String shortest(String[] array) {
 
-		return new StringList(array).larger();
+		return new StringList(array).shortest();
+
+	}
+
+
+	/** Returns the largest element, or null if empty */
+	public static String largest(String[] array) {
+
+		return new StringList(array).largest();
 
 	}
 
@@ -219,9 +227,9 @@ public class ArrayUtils {
 	/** Returns a new array without the specified index */
 	public static String[] remove(String[] array, int index) {
 
-		StringList result=new StringList(array);
-		result.remove(index);
-		return result.toArray();
+		StringList list=new StringList(array);
+		list.remove(index);
+		return list.toArray();
 
 	}
 

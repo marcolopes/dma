@@ -24,13 +24,19 @@ import java.util.Collection;
 
 public class RandomValue extends RandomString {
 
-	public RandomValue() {
-		super();
-	}
+	/** @see RandomString#RandomString() */
+	public RandomValue() {super();}
+	/** @see RandomString#RandomString(long) */
+	public RandomValue(long seed) {super(seed);}
 
-	/** Random seed */
-	public RandomValue(long seed) {
-		super(seed);
+
+	/** Random bytes */
+	public byte[] Byte(int length) {
+
+		byte[] bytes=new byte[length];
+		nextBytes(bytes);
+		return bytes;
+
 	}
 
 
@@ -83,7 +89,6 @@ public class RandomValue extends RandomString {
 					integer(Math.abs(length))+
 					(decimals>0 ? "." + numbers(decimals) : ""));
 		}catch(Exception e){
-			System.err.println(e);
 		}return BigDecimal.ZERO;
 
 	}

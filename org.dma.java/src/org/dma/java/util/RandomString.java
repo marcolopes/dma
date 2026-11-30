@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright 2008-2025 Marco Lopes (marcolopespt@gmail.com)
+ * Copyright 2008-2026 Marco Lopes (marcolopespt@gmail.com)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -22,23 +22,19 @@ import java.util.Random;
 
 public class RandomString extends Random {
 
-	public RandomString() {
-		super();
-	}
-
-	/** Random seed */
-	public RandomString(long seed) {
-		super(seed);
-	}
+	/** @see Random#Random() */
+	public RandomString() {super();}
+	/** @see Random#Random(long) */
+	public RandomString(long seed) {super(seed);}
 
 
-	public String string(int length, String chars) {
+	public String string(int length, String from) {
 
-		char[] result=new char[length];
+		char[] value=new char[length];
 
-		for (int i=0; i<result.length; i++){
-			result[i]=chars.charAt(nextInt(chars.length()));
-		}return new String(result);
+		for (int i=0; i<value.length; i++){
+			value[i]=from.charAt(nextInt(from.length()));
+		}return new String(value);
 
 	}
 

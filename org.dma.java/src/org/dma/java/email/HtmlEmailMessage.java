@@ -20,14 +20,11 @@ package org.dma.java.email;
 
 public class HtmlEmailMessage extends EmailMessage {
 
+	@Override
+	public boolean isHtml() {return true;}
+
 	public HtmlEmailMessage(String subject, String body) {
 		super(subject, body);
-	}
-
-
-	@Override
-	public boolean isHtml() {
-		return true;
 	}
 
 }

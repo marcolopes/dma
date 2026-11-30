@@ -44,9 +44,9 @@ public class StringList extends ArrayList<String> {
 	}
 
 	public StringList() {super();}
-	public StringList(Collection<String> col) {super(col);}
 	public StringList(int initialCapacity) {super(initialCapacity);}
 	public StringList(String...array) {this(Arrays.asList(array));}
+	public StringList(Collection<String> col) {super(col);}
 
 	/*
 	 * Conversion
@@ -65,6 +65,7 @@ public class StringList extends ArrayList<String> {
 	}
 
 
+	/** @see StringList#subList(int, int) */
 	public StringList subList(int fromIndex) {
 		return subList(fromIndex, size());
 	}
@@ -95,6 +96,17 @@ public class StringList extends ArrayList<String> {
 	}
 
 
+	/** Returns the total length of all element */
+	public int length() {
+
+		int length=0;
+		for(String string: this){
+			length+=string.length();
+		}return length;
+
+	}
+
+
 	/** Returns the number of occurences */
 	public int occurences(String searchFor) {
 
@@ -113,16 +125,30 @@ public class StringList extends ArrayList<String> {
 	}
 
 
-	/** Returns the larger element, or null if empty */
-	public String larger() {
+	/** Returns the shortest element, or null if empty */
+	public String shortest() {
 
 		if (isEmpty()) return null;
 
-		String result=get(0);
+		String string=get(0);
 		for(int index=1; index<size(); index++){
-			String string=get(index);
-			if (string.length()>result.length()) result=string;
-		}return result;
+			String value=get(index);
+			if (value.length()<string.length()) string=value;
+		}return string;
+
+	}
+
+
+	/** Returns the largest element, or null if empty */
+	public String largest() {
+
+		if (isEmpty()) return null;
+
+		String string=get(0);
+		for(int index=1; index<size(); index++){
+			String value=get(index);
+			if (value.length()>string.length()) string=value;
+		}return string;
 
 	}
 
@@ -145,10 +171,10 @@ public class StringList extends ArrayList<String> {
 	public StringList indices(int...indices) {
 
 		//ensure exact capacity
-		StringList result=new StringList(indices.length);
+		StringList list=new StringList(indices.length);
 		for(int index: indices){
-			result.add(get(index));
-		}return result;
+			list.add(get(index));
+		}return list;
 
 	}
 
@@ -270,11 +296,11 @@ public class StringList extends ArrayList<String> {
 	/** Returns all elements concatenated */
 	public String concat(String separator) {
 
-		StringBuilder result=new StringBuilder();
+		StringBuilder sb=new StringBuilder();
 		for(int index=0; index<size(); index++){
-			if (index>0) result.append(separator);
-			result.append(get(index));
-		}return result.toString();
+			if (index>0) sb.append(separator);
+			sb.append(get(index));
+		}return sb.toString();
 
 	}
 

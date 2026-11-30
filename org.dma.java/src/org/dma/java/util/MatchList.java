@@ -31,10 +31,10 @@ public class MatchList extends UniqueArrayList<String> {
 
 	/** Used by addAll methods */
 	private Collection<String> trim(Collection<? extends String> col) {
-		Collection<String> result=new ArrayList();
+		Collection<String> list=new ArrayList();
 		for(String element: col){
-			result.add(element.trim());
-		}return result;
+			list.add(element.trim());
+		}return list;
 	}
 
 	public MatchList() {super();}

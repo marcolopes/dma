@@ -70,17 +70,17 @@ public class StringUtils {
 	}
 
 
-	public static String toHex(byte b) {
+	public static String toHex(byte value) {
 
-		return new String(new char[]{HEX_DIGITS[(b>>4) & 0x0f], HEX_DIGITS[b & 0x0f]});
+		return new String(new char[]{HEX_DIGITS[(value>>4) & 0x0f], HEX_DIGITS[value & 0x0f]});
 
 	}
 
 
 	/** @see Integer#toHexString */
-	public static String toHexString(byte b) {
+	public static String toHexString(byte value) {
 
-		String hexString=Integer.toHexString(0xff & b);
+		String hexString=Integer.toHexString(0xff & value);
 
 		return hexString.length()==1 ? "0"+hexString : hexString;
 
@@ -232,34 +232,34 @@ public class StringUtils {
 
 	public static String chars(String string, int...indices) {
 
-		StringBuilder result=new StringBuilder(string.length());
+		StringBuilder sb=new StringBuilder(string.length());
 		for(int i=0; i<indices.length; i++){
 			if(indices[i]<string.length())
-				result.append(string.charAt(indices[i]));
-		}return result.toString();
+				sb.append(string.charAt(indices[i]));
+		}return sb.toString();
 
 	}
 
 
 	public static String numbers(String string) {
 
-		StringBuilder result=new StringBuilder(string.length());
+		StringBuilder sb=new StringBuilder(string.length());
 		final char[] CHARS=string.toCharArray();
 		for(int i=0; i<CHARS.length; i++){
-			if(CHARS[i]>='0' && CHARS[i]<='9') result.append(string.substring(i, i+1));
-		}return result.toString();
+			if(CHARS[i]>='0' && CHARS[i]<='9') sb.append(string.substring(i, i+1));
+		}return sb.toString();
 
 	}
 
 
 	public static String letters(String string) {
 
-		StringBuilder result=new StringBuilder(string.length());
+		StringBuilder sb=new StringBuilder(string.length());
 		final char[] CHARS=string.toCharArray();
 		for(int i=0; i<CHARS.length; i++){
 			if((CHARS[i]>='A' && CHARS[i]<='Z') || (CHARS[i]>='a' && CHARS[i]<='z'))
-				result.append(string.substring(i, i+1));
-		}return result.toString();
+				sb.append(string.substring(i, i+1));
+		}return sb.toString();
 
 	}
 
@@ -270,10 +270,10 @@ public class StringUtils {
 	 */
 	public static String replicas(String string, int count) {
 
-		StringBuilder result=new StringBuilder(count);
+		StringBuilder sb=new StringBuilder(count);
 		for(int i=0; i<count; i++){
-			result.append(string);
-		}return result.toString();
+			sb.append(string);
+		}return sb.toString();
 
 	}
 
@@ -316,13 +316,13 @@ public class StringUtils {
 
 		if(ocurrences(string, searchFor)==0) return string;
 
-		StringBuilder result=new StringBuilder();
+		StringBuilder sb=new StringBuilder();
 		for(int i=0; i<string.length(); i++) {
 			char charAt=string.charAt(i);
 			for(char c: searchFor){
-				if(c==charAt) result.append('\\');
-			}result.append(charAt);
-		}return result.toString();
+				if(c==charAt) sb.append('\\');
+			}sb.append(charAt);
+		}return sb.toString();
 
 	}
 
@@ -401,16 +401,16 @@ public class StringUtils {
 	/** No limit if count < 0 */
 	public static String replace(String string, String searchFor, String replaceWith, int count) {
 
-		StringBuilder result=new StringBuilder();
+		StringBuilder sb=new StringBuilder();
 		int index=0;
 		int beginIndex=index;
 		while((index=string.indexOf(searchFor, index))!=-1 && count!=0){
-			result.append(string.substring(beginIndex, index)+replaceWith);
+			sb.append(string.substring(beginIndex, index)+replaceWith);
 			index+=searchFor.length();
 			beginIndex=index;
 			count--;
-		}result.append(string.substring(beginIndex, string.length()));
-		return result.toString();
+		}sb.append(string.substring(beginIndex, string.length()));
+		return sb.toString();
 
 	}
 
@@ -453,12 +453,12 @@ public class StringUtils {
 
 	public static String removeAll(String string, char...searchFor) {
 
-		StringBuilder result=new StringBuilder(string.length());
+		StringBuilder sb=new StringBuilder(string.length());
 		final String CHARS=new String(searchFor);
 		for(int i=0; i<string.length(); i++){
 			char at=string.charAt(i);
-			if(ocurrences(CHARS, at)==0) result.append(at);
-		}return result.toString();
+			if(ocurrences(CHARS, at)==0) sb.append(at);
+		}return sb.toString();
 
 	}
 

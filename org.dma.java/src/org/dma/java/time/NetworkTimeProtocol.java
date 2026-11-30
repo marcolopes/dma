@@ -16,7 +16,7 @@
  * Contributors
  * Marco Lopes (marcolopespt@gmail.com)
  *******************************************************************************/
-package org.dma.java.snippets;
+package org.dma.java.time;
 
 import java.io.IOException;
 import java.net.InetAddress;
@@ -27,8 +27,10 @@ import org.apache.commons.net.ntp.TimeInfo;
 
 import org.dma.java.util.Debug;
 
+@Deprecated
 public final class NetworkTimeProtocol {
 
+	@Deprecated
 	public static Date getNTPDate() {
 
 		String[] hosts = {"ntp02.oal.ul.pt", "ntp04.oal.ul.pt", "ntp.xs4all.nl"};

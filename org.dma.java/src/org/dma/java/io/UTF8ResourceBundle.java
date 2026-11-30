@@ -38,6 +38,9 @@ public class UTF8ResourceBundle extends ResourceBundle {
 
 	/** Bundle with unicode data */
 	private final ResourceBundle bundle;
+	private final Locale locale;
+	@Override
+	public Locale getLocale() {return locale;}
 
 	/** Loads with getSystemClassLoader() */
 	public UTF8ResourceBundle(String baseName) {
@@ -51,6 +54,7 @@ public class UTF8ResourceBundle extends ResourceBundle {
 
 	public UTF8ResourceBundle(ResourceBundle bundle) {
 		this.bundle=bundle;
+		this.locale=bundle.getLocale();
 	}
 
 	@Override

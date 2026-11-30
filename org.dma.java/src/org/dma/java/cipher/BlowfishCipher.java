@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright 2008-2025 Marco Lopes (marcolopespt@gmail.com)
+ * Copyright 2008-2026 Marco Lopes (marcolopespt@gmail.com)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -25,14 +25,14 @@ import org.dma.java.util.RandomValue;
  */
 public class BlowfishCipher extends CryptoCipher {
 
-	public BlowfishCipher(String key) {
-		super(key.getBytes(), CIPHERS.Blowfish);
+	public BlowfishCipher(byte[] key) {
+		super(key, CIPHERS.Blowfish);
 	}
 
 
 	public static void main(String[] args) throws Exception {
 
-		BlowfishCipher cipher=new BlowfishCipher(new RandomValue().string(16));
+		BlowfishCipher cipher=new BlowfishCipher(new RandomValue().Byte(16));
 
 		String message="The quick brown fox jumps over the lazy dog.";
 		String encrypted=cipher.BASE64encrypt(message, 0);

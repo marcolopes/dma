@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright 2008-2025 Marco Lopes (marcolopespt@gmail.com)
+ * Copyright 2008-2026 Marco Lopes (marcolopespt@gmail.com)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -23,7 +23,8 @@ import org.dma.java.util.RandomValue;
 
 public class BlowfishPassword extends BlowfishCipher {
 
-	public BlowfishPassword(String key) {
+	/** @see BlowfishCipher#BlowfishCipher(byte[]) */
+	public BlowfishPassword(byte[] key) {
 		super(key);
 	}
 
@@ -55,7 +56,7 @@ public class BlowfishPassword extends BlowfishCipher {
 		String password="password";
 		System.out.println(password);
 
-		BlowfishPassword cipher=new BlowfishPassword(new RandomValue().string(16));
+		BlowfishPassword cipher=new BlowfishPassword(new RandomValue().Byte(16));
 
 		String encoded=cipher.encode(password);
 		System.out.println(encoded);

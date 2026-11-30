@@ -3,7 +3,7 @@ Eclipse-BundleShape: jar
 Bundle-ManifestVersion: 2
 Bundle-Name: Java Utils
 Bundle-SymbolicName: org.dma.java;singleton:=true
-Bundle-Version: 7.16.2.qualifier
+Bundle-Version: 7.17.1.qualifier
 Bundle-Vendor: marcolopespt@gmail.com
 Bundle-Activator: org.dma.java.Activator
 Bundle-ActivationPolicy: lazy
@@ -19,14 +19,16 @@ Bundle-ClassPath: .,
  libraries/commons/commons-net-3.6.jar,
  libraries/commons/javax.mail-1.6.2.jar,
  libraries/commons/activation-1.1.1.jar,
+ libraries/gson-2.11.0.jar,
  libraries/imgscalr-lib-4.2.jar,
  libraries/javacsv-2.1.jar,
- libraries/gson-2.11.0.jar
+ libraries/zxcvbn-1.9.0.jar
 Require-Bundle: org.eclipse.osgi;bundle-version="3.8.2",
  org.dma.pdfbox;bundle-version="2.0.33",
  org.dma.itext;bundle-version="2.1.7"
 Export-Package: com.csvreader,
  com.google.gson,
+ com.nulabinc.zxcvbn,
  com.sun.mail.auth,
  com.sun.mail.handlers,
  com.sun.mail.iap,
@@ -114,7 +116,6 @@ Export-Package: com.csvreader,
  org.dma.java.math,
  org.dma.java.net,
  org.dma.java.security,
- org.dma.java.snippets,
  org.dma.java.time,
  org.dma.java.util,
  org.imgscalr
